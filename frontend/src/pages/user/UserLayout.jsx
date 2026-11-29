@@ -42,6 +42,7 @@ function UserLayout() {
           <NavLink to="/repairservice" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>Repair Service</NavLink>
           <NavLink to="/bookrepair" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>Book a Repair</NavLink>
           <NavLink to="/spareparts" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>Spare Parts</NavLink>
+          <NavLink to="/trackrepair" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>Track Repair</NavLink>
         </aside>
 
         <div className="main-area">

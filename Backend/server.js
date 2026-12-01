@@ -8,7 +8,7 @@ const app = express()
 connectDB()
 app.use(cors())
 app.use(express.json())
-app.use("api/user",userRoutes)
+app.use("/api/user",userRoutes)
 app.get("/api/get",(req,res) => {
     res.status(200).json({
         success: true,

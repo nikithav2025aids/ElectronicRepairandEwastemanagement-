@@ -1,42 +1,44 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import API from '../components/api';
 
 function Login() {
-
-  const location = useLocation();
+  
   const navigate = useNavigate();
 
-  const registerdata = location.state;
-
   const [logindata, setLogindata] = useState({
-    username: "",
+    email: "",
     password: ""
   });
 
-  const [error, setError] = useState("");
-
-  const handleChange = (e) => {
+  function handleChange(e) {
+    e.preventDefault();
     setLogindata({
       ...logindata,
       [e.target.name]: e.target.value
     });
+  }
+
+  const handlesubmit = async(e) => {
+        e.preventDefault();
+        //const registerdata = location.state;
+
+        try{
+         const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        
+        localStorage.setItem("token", response.data.token)
+        
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!registerdata) {
-      setError("Please register first.");
-      return;
-    }
 
-    if (logindata.username === registerdata.name && logindata.password === registerdata.password)
-        { 
-        sessionStorage.setItem("username", logindata.username);
-        navigate("/dashboard", { state: logindata });
-        } else {
-      setError("Invalid username or password.");
-    }
-  };
+  
 
   return (
    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-green-50 to-teal-100 px-4">
@@ -61,14 +63,14 @@ function Login() {
           Login to continue to your account.
         </p>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handlesubmit} className="w-full max-w-md bg-green-200 p-8 rounded-xl shadow-xl">
 
           <div className="mb-5">
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Username
+              email
             </label>
 
-            <input type="text" name="username" placeholder="Enter your username" value={logindata.username} onChange={handleChange}
+            <input type="email" name="email" placeholder="Enter your email" value={logindata.email} onChange={handleChange}
             required className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"/>
           </div>
 
@@ -78,9 +80,6 @@ function Login() {
             <input type="password" name="password" placeholder="Enter your password" value={logindata.password} onChange={handleChange}
             required className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500" />
           </div>
-
-          {error && (
-            <p className="text-red-500 text-sm mb-4">{error}</p> )}
 
           <button
             type="submit"

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import API from '../components/api';
+import API from '../../components/api';
 import { jwtDecode } from "jwt-decode";
 
 function Login() {
@@ -25,7 +25,7 @@ function Login() {
         //const registerdata = location.state;
 
         try{
-         const response = await API.post("/api/users/login", logindata)
+         const response = await API.post("/api/auth/login", logindata)
       if(response.data.success === true){
         
         const token = response.data.token;
@@ -43,9 +43,10 @@ function Login() {
             }
       
       }
-    } catch(error){
-      console.log(error.response.data);
-    }
+    } catch (error) {
+    console.log(error);
+    alert(error.response?.data?.message || "Login failed");
+     }
   };
 
   return (

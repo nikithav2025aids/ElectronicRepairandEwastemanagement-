@@ -8,6 +8,12 @@ import BookRepair from "./pages/user/BookRepair";
 import SpareParts from "./pages/user/SpareParts";
 import UserLayout from "./pages/user/UserLayout";
 import TrackRepair from "./pages/user/TrackRepair";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import UserDetails from "./pages/admin/UserDetails";
+import RepairRequest from "./pages/admin/RepairRequest";
+import AdminSpareParts from "./pages/admin/SpareParts";
+import Settings from "./pages/admin/Settings";
 
 function App() {
   return (
@@ -24,6 +30,13 @@ function App() {
           <Route path="/spareparts" element={<SpareParts/>}/>
           <Route path="/trackrepair" element={<TrackRepair/>}/>
         </Route>
+        <Route path="/admin" element={<AdminLayout/>}>
+    <Route path="dashboard" element={<AdminDashboard/>}/>
+    <Route path="users" element={<UserDetails/>}/>
+    <Route path="requests" element={<RepairRequest/>}/>
+    <Route path="spareparts" element={<AdminSpareParts/>}/>
+    <Route path="settings" element={<Settings/>}/>
+   </Route>
       </Routes>
     </BrowserRouter>
   );

@@ -8,6 +8,7 @@ connectDB()
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
+const limiter = require("./middleware/ratelimitting")
 const app = express()
 
 const allowedorigins = [ "http://localhost:5173" ]
@@ -26,13 +27,13 @@ const corsOption = {
     methods : ["GET","POSt","PUT","DELETE","PATCH"],
     allowedhead : ["Content-Type","Authorization"]
 }
- 
 
-app.use(cors())
+app.use(cors(corsOption))
 app.use(express.json())
 
-app.use("/api/auth",authRoutes)
-app.use("/api/user",userRoutes)
+app.use(limiter)
+app.use("/api/auth",limiter,authRoutes)
+app.use("/api/user",limiter,userRoutes)
 
 app.use(errormiddleware)
 

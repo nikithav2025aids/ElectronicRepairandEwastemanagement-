@@ -19,4 +19,5 @@ router.get("/getuserbyId",
     getuserbyId
 )
 
+router.patch("/updateuser",authmiddleware,authorizedrole("admin"),updateuserprofile)
 module.exports = router;

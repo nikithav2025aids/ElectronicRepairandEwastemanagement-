@@ -1,14 +1,12 @@
-const reatelimit=require("express-rate-limit");
-const limiter=reatelimit({
-    windowMs: 1*60*1000,
-    limit: 5,
-    message: {
-        success:false,
-        message:"To many request try after sometime"
-
-    },
-    standardHeader:"draft-8",
-    legacyHeader:false
-})
+const ratelimit=require("express-rate-limit");
+const limiter = ratelimit({
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    validate: {
+        forwardedHeader: false
+    }
+});
 
 module.exports=limiter;

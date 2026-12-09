@@ -10,7 +10,7 @@ const authRoutes = require("./routes/authRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitting")
 const app = express()
-
+app.set('trust proxy', 1);
 const allowedorigins = [ "http://localhost:5173" ]
 
 const corsOption = {
@@ -24,8 +24,8 @@ const corsOption = {
             callback(new Error("Not allowed by cors"))
         }
     },
-    methods : ["GET","POSt","PUT","DELETE","PATCH"],
-    allowedhead : ["Content-Type","Authorization"]
+    methods : ["GET","POST","PUT","DELETE","PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }
 
 app.use(cors(corsOption))

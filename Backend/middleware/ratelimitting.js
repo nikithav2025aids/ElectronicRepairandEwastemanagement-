@@ -1,12 +1,8 @@
-const ratelimit=require("express-rate-limit");
-const limiter = ratelimit({
+const rateLimit=require("express-rate-limit");
+const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 5,
-    standardHeaders: true,
-    legacyHeaders: false,
-    validate: {
-        forwardedHeader: false
-    }
+    max: 100,
+    message: "Too many requests, please try again later."
 });
 
 module.exports=limiter;

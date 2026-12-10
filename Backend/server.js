@@ -9,33 +9,31 @@ const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitting")
+
 const app = express()
-app.set('trust proxy', 1);
-const allowedorigins = [ "http://localhost:5173",
+app.set("trust proxy",1)
+
+const allowedorigins = [
+    "http://localhost:5173",
     "https://electronic-repairand-ewastemanageme.vercel.app"
- ]
+]
 
 const corsOption = {
     origin: function(origin,callback) {
-        if(!origin) {
+        if(!origin || allowedorigins.includes(origin)) {
             return callback(null,true)
         }
-        if(allowedorigins.includes(origin)) {
-            callback(null,true);
-        } else {
-            callback(new Error("Not allowed by cors"))
-        }
+        callback(new Error("Not allowed by cors"))
     },
-    methods : ["GET","POST","PUT","DELETE","PATCH"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+    methods: ["GET","POST","PUT","DELETE","PATCH"],
+    allowedHeaders: ["Content-Type","Authorization"]
 }
 
 app.use(cors(corsOption))
 app.use(express.json())
 
-app.use(limiter)
 app.use("/api/auth",limiter,authRoutes)
-app.use("/api/user",limiter,userRoutes)
+app.use("/api/user",userRoutes)
 
 app.use(errormiddleware)
 

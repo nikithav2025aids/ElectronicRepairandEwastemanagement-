@@ -1,7 +1,9 @@
 import axios from "axios"
 
 const API = axios.create({
-    baseURL:"https://electronic-repairand-ewastemanageme-tau.vercel.app"
-    
+    baseURL: import.meta.env.DEV
+        ? "http://localhost:5000"
+        : "https://electronic-repairand-ewastemanageme-tau.vercel.app"
 })
-export default API;
+
+export default API

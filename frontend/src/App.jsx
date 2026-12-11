@@ -31,12 +31,13 @@ function App() {
           <Route path="/trackrepair" element={<TrackRepair/>}/>
         </Route>
         <Route path="/admin" element={<AdminLayout/>}>
+    <Route index element={<Navigate to="dashboard" replace/>}/>
     <Route path="dashboard" element={<AdminDashboard/>}/>
     <Route path="users" element={<UserDetails/>}/>
     <Route path="requests" element={<RepairRequest/>}/>
     <Route path="spareparts" element={<AdminSpareParts/>}/>
     <Route path="settings" element={<Settings/>}/>
-   </Route>
+</Route>
       </Routes>
     </BrowserRouter>
   );
